@@ -1,0 +1,12 @@
+﻿INSERT 0 100000
+ANALYZE
+                                                                QUERY PLAN                                                                
+------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..203.25 rows=100 width=24) (actual time=0.171..0.270 rows=100 loops=1)
+   ->  Index Scan using jobs_status_run_at_idx on jobs  (cost=0.42..491.27 rows=242 width=24) (actual time=0.137..0.230 rows=100 loops=1)
+         Index Cond: ((status = 'delayed'::text) AND (run_at <= now()))
+ Planning Time: 1.873 ms
+ Execution Time: 0.447 ms
+(5 rows)
+
+DELETE 100000
